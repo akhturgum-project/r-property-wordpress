@@ -1,0 +1,909 @@
+<!-- ============================================
+R PROPERTY HEADER - FINAL + FIXED SCROLL (ANTI GAGAL)
+============================================ -->
+<div id="rprop-master-wrapper">
+    <style>
+        /* ===== RESET & SCOPE ===== */
+        #rprop-master-wrapper * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        #rprop-master-wrapper {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            text-transform: uppercase;
+            background-color: #008B94;
+            color: #ffffff;
+            width: 100%;
+        }
+
+        #rprop-master-wrapper a,
+        #rprop-master-wrapper a:hover,
+        #rprop-master-wrapper a:focus,
+        #rprop-master-wrapper a:active,
+        #rprop-master-wrapper button,
+        #rprop-master-wrapper button:hover,
+        #rprop-master-wrapper button:focus,
+        #rprop-master-wrapper button:active {
+            text-decoration: none !important;
+            outline: none !important;
+        }
+
+        #rprop-master-wrapper a {
+            color: #ffffff;
+        }
+
+        #rprop-master-wrapper svg {
+            fill: currentColor;
+            display: block;
+        }
+
+        /* ===== SECTION 1: TOP BAR (FIXED saat scroll via JS) ===== */
+        #rprop-master-wrapper .rprop-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 40px;
+            gap: 20px;
+            position: relative;
+            z-index: 1000;
+            background-color: #008B94;
+            transition: padding 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* State saat di-scroll (dikontrol JS) */
+        #rprop-master-wrapper .rprop-top-bar.rprop-scrolled {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            z-index: 10000 !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            padding: 10px 40px !important;
+        }
+
+        /* --- BAGIAN KIRI (SOSMED & LOGO SCROLL) --- */
+        #rprop-master-wrapper .rprop-social {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            position: relative;
+            min-height: 22px;
+        }
+
+        #rprop-master-wrapper .rprop-social-icons,
+        #rprop-master-wrapper .rprop-scroll-logo,
+        #rprop-master-wrapper .rprop-logo-center {
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #rprop-master-wrapper .rprop-social-icons {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        #rprop-master-wrapper .rprop-social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.9;
+        }
+
+        #rprop-master-wrapper .rprop-social-icons svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        #rprop-master-wrapper .rprop-social-icons svg.rprop-search-anchor-icon {
+            fill: none !important;
+            stroke: currentColor;
+        }
+
+        #rprop-master-wrapper .rprop-scroll-logo {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%) scale(0.5);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #rprop-master-wrapper .rprop-scroll-logo img {
+            max-height: 32px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* --- STATE SAAT SCROLL (KIRI) --- */
+        #rprop-master-wrapper .rprop-top-bar.rprop-scrolled .rprop-social-icons {
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+
+        #rprop-master-wrapper .rprop-top-bar.rprop-scrolled .rprop-scroll-logo {
+            opacity: 1;
+            transform: translateY(-50%) scale(1);
+            pointer-events: auto;
+        }
+
+        /* --- BAGIAN TENGAH (LOGO UTAMA) --- */
+        #rprop-master-wrapper .rprop-logo-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 55px;
+        }
+
+        #rprop-master-wrapper .rprop-logo-center img {
+            max-height: 55px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        #rprop-master-wrapper .rprop-top-bar.rprop-scrolled .rprop-logo-center {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+
+        /* --- BAGIAN KANAN (CTA) --- */
+        #rprop-master-wrapper .rprop-cta {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #rprop-master-wrapper .rprop-wa-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: padding 0.3s ease, font-size 0.3s ease;
+        }
+
+        #rprop-master-wrapper .rprop-top-bar.rprop-scrolled .rprop-wa-btn {
+            padding: 8px 16px !important;
+            font-size: 12px !important;
+        }
+
+        #rprop-master-wrapper .rprop-wa-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        #rprop-master-wrapper .rprop-hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            flex-direction: column;
+            gap: 5px;
+            align-items: flex-end;
+            position: relative;
+            z-index: 1001;
+        }
+
+        #rprop-master-wrapper .rprop-hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: #ffffff;
+            border-radius: 2px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #rprop-master-wrapper .rprop-hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        #rprop-master-wrapper .rprop-hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        #rprop-master-wrapper .rprop-hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* ===== SECTION 2: NAVIGATION BAR (z-index 997) ===== */
+        #rprop-master-wrapper .rprop-nav-bar {
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0 40px;
+            position: relative;
+            z-index: 997;
+        }
+
+        #rprop-master-wrapper .rprop-nav-menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 12px;
+            padding: 14px 0;
+            position: relative;
+        }
+
+        #rprop-master-wrapper .rprop-nav-menu > li {
+            position: relative;
+        }
+
+        #rprop-master-wrapper .rprop-nav-menu > li > a {
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 4px;
+            display: inline-flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 6px !important;
+            transform-origin: center;
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                background-color 0.25s ease;
+        }
+
+        #rprop-master-wrapper .rprop-nav-menu > li > a > span {
+            order: 1 !important;
+            position: static !important;
+        }
+
+        #rprop-master-wrapper .rprop-nav-menu > li > a:hover {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        #rprop-master-wrapper .rprop-nav-menu > li > a.menu-clicked {
+            transform: scale(1.08);
+            font-weight: 700;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Panah Dropdown Desktop */
+        #rprop-master-wrapper .rprop-nav-arrow {
+            width: 10px !important;
+            height: 10px !important;
+            flex-shrink: 0 !important;
+            position: static !important;
+            float: none !important;
+            margin: 0 !important;
+            order: 2 !important;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.25s ease;
+        }
+
+        #rprop-master-wrapper .rprop-has-dropdown:hover .rprop-nav-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* ===== DROPDOWN MENU (DESKTOP) ===== */
+        #rprop-master-wrapper .rprop-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background-color: #00767E; /* Shade toska sedikit lebih pekat agar kontras */
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            list-style: none;
+            padding: 8px 0;
+            margin-top: 6px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0.25s;
+            z-index: 1002;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Invisible bridge agar kursor tidak putus saat hover */
+        #rprop-master-wrapper .rprop-has-dropdown::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -8px;
+            height: 8px;
+        }
+
+        #rprop-master-wrapper .rprop-has-dropdown:hover .rprop-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #rprop-master-wrapper .rprop-dropdown li a {
+            display: block;
+            padding: 10px 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #ffffff;
+            transition: background-color 0.2s ease, padding-left 0.2s ease;
+            white-space: nowrap;
+        }
+
+        #rprop-master-wrapper .rprop-dropdown li a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding-left: 24px;
+        }
+
+        #rprop-master-wrapper .rprop-logo-mobile {
+            display: none;
+        }
+
+        /* ===== SIDEBAR & OVERLAY (z-index 998-999) ===== */
+        #rprop-master-wrapper .rprop-sidebar-overlay {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-menu {
+            position: fixed;
+            right: -100%;
+            width: 85%;
+            max-width: 400px;
+            background-color: #008B94;
+            z-index: 999;
+            padding: 30px;
+            overflow-y: auto;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-menu.open {
+            right: 0;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-menu > ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-menu > ul > li > a {
+            display: block;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 14px 16px;
+            border-radius: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background-color 0.25s ease;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-menu > ul > li > a:hover,
+        #rprop-master-wrapper .rprop-sidebar-menu > ul > li > a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Submenu Dropdown Card di Sidebar Mobile/Tablet (Sama persis seperti Desktop) */
+        #rprop-master-wrapper .rprop-sidebar-parent {
+            position: relative;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-parent-row {
+            width: 100%;
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            border-radius: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background-color 0.25s ease;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-parent-row:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-parent-link {
+            flex: 1;
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 14px 10px 14px 16px;
+            color: #ffffff;
+            text-transform: uppercase;
+            text-decoration: none !important;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 16px;
+            border: none;
+            background: transparent;
+            color: #ffffff;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-arrow {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.25s ease;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-parent:hover .rprop-sidebar-arrow,
+        #rprop-master-wrapper .rprop-sidebar-parent.is-expanded .rprop-sidebar-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Container Dropdown Card (Tersembunyi default, muncul hanya saat hover/tap) */
+        #rprop-master-wrapper .rprop-sidebar-menu ul.rprop-sidebar-submenu {
+            list-style: none;
+            display: none;
+            flex-direction: column;
+            background-color: #00767E; /* Shade toska elegan sama persis dengan desktop */
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 6px 0;
+            margin: 6px 6px 10px 6px;
+            overflow: hidden;
+            animation: rpropDropSlide 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes rpropDropSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-parent:hover > ul.rprop-sidebar-submenu,
+        #rprop-master-wrapper .rprop-sidebar-parent.is-expanded > ul.rprop-sidebar-submenu {
+            display: flex;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-submenu li a {
+            display: block;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+            padding: 11px 20px !important;
+            color: #ffffff !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+            border-radius: 0 !important;
+            transition: background-color 0.2s ease, padding-left 0.2s ease !important;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-submenu li:last-child a {
+            border-bottom: none !important;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-submenu li a:hover {
+            background-color: rgba(255, 255, 255, 0.15) !important;
+            padding-left: 24px !important;
+        }
+
+        #rprop-master-wrapper .rprop-sidebar-menu .rprop-sidebar-wa {
+            margin-top: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 14px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* ============================================
+           MODE TABLET & MOBILE (<= 1200px)
+           ============================================ */
+        @media screen and (max-width: 1200px) {
+            #rprop-master-wrapper .rprop-logo-center,
+            #rprop-master-wrapper .rprop-wa-btn,
+            #rprop-master-wrapper .rprop-nav-menu {
+                display: none !important;
+            }
+
+            #rprop-master-wrapper .rprop-top-bar {
+                flex-wrap: nowrap !important;
+                padding: 10px 20px !important;
+            }
+
+            #rprop-master-wrapper .rprop-top-bar.rprop-scrolled {
+                padding: 8px 20px !important;
+            }
+
+            #rprop-master-wrapper .rprop-social {
+                flex: 0 0 auto !important;
+                gap: 8px !important;
+                min-height: 16px !important;
+            }
+
+            #rprop-master-wrapper .rprop-social-icons {
+                gap: 8px !important;
+            }
+
+            #rprop-master-wrapper .rprop-social-icons svg {
+                width: 16px !important;
+                height: 16px !important;
+            }
+
+            #rprop-master-wrapper .rprop-scroll-logo img {
+                max-height: 26px !important;
+            }
+
+            #rprop-master-wrapper .rprop-cta {
+                flex: 0 0 auto !important;
+            }
+
+            #rprop-master-wrapper .rprop-hamburger {
+                display: flex !important;
+                gap: 3px !important;
+                padding: 4px !important;
+            }
+
+            #rprop-master-wrapper .rprop-hamburger span {
+                width: 20px !important;
+                height: 2px !important;
+            }
+
+            #rprop-master-wrapper .rprop-hamburger.active span:nth-child(1) {
+                transform: translateY(5px) rotate(45deg) !important;
+            }
+
+            #rprop-master-wrapper .rprop-hamburger.active span:nth-child(3) {
+                transform: translateY(-5px) rotate(-45deg) !important;
+            }
+
+            #rprop-master-wrapper .rprop-nav-bar {
+                padding: 8px 20px !important;
+                text-align: center !important;
+            }
+
+            #rprop-master-wrapper .rprop-logo-mobile {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                width: 100% !important;
+                padding: 8px 0 !important;
+                min-height: 56px !important;
+            }
+
+            #rprop-master-wrapper .rprop-logo-mobile img {
+                max-height: 40px !important;
+                width: auto !important;
+                display: block !important;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            #rprop-master-wrapper .rprop-social-icons svg {
+                width: 14px !important;
+                height: 14px !important;
+            }
+
+            #rprop-master-wrapper .rprop-hamburger span {
+                width: 18px !important;
+                height: 1.5px !important;
+            }
+
+            #rprop-master-wrapper .rprop-logo-mobile {
+                min-height: 51px !important;
+            }
+
+            #rprop-master-wrapper .rprop-logo-mobile img {
+                max-height: 35px !important;
+            }
+
+            #rprop-master-wrapper .rprop-scroll-logo img {
+                max-height: 22px !important;
+            }
+        }
+    </style>
+
+    <!-- SECTION 1: TOP BAR -->
+    <div class="rprop-top-bar" id="rpropTopBar">
+        <div class="rprop-social">
+            <div class="rprop-social-icons">
+                <a href="https://www.instagram.com/propertyrdotcom/" target="_blank" rel="noopener" aria-label="Instagram"><svg
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                    </svg></a>
+                <a href="https://www.tiktok.com/@propertyrdotcom" target="_blank" rel="noopener" aria-label="TikTok"><svg
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+                    </svg></a>
+                <a href="/#rprop-search" class="rprop-header-search-btn" aria-label="Search Properties" title="Search Properties"><svg
+                        class="rprop-search-anchor-icon" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                    </svg></a>
+            </div>
+            <div class="rprop-scroll-logo">
+                <a href="/"><img
+                        src="https://property-r.com/wp-content/uploads/2026/10/cropped-rproperty-logo.webp"
+                        alt="R Property Logo" decoding="async"></a>
+            </div>
+        </div>
+
+        <div class="rprop-logo-center">
+            <a href="/"><img
+                    src="https://property-r.com/wp-content/uploads/2026/10/cropped-rproperty-logo.webp"
+                    alt="R Property Logo" fetchpriority="high" decoding="async"></a>
+        </div>
+
+        <div class="rprop-cta">
+            <a href="https://wa.me/6281212121482" target="_blank" rel="noopener" class="rprop-wa-btn"
+                aria-label="WhatsApp"><svg viewBox="0 0 24 24">
+                    <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg> WHATSAPP</a>
+            <button class="rprop-hamburger" id="rpropHamburger" aria-label="Buka Menu"
+                aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+
+    <!-- SECTION 2: NAVIGATION BAR -->
+    <div class="rprop-nav-bar">
+        <ul class="rprop-nav-menu">
+            <!-- LONGTERM RENTAL (PARENT + DROPDOWN) -->
+            <li class="rprop-has-dropdown">
+                <a href="/longterm-rentals/">
+                    <span>Longterm Rental</span>
+                    <svg class="rprop-nav-arrow" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </a>
+                <ul class="rprop-dropdown">
+                    <li><a href="/longterm-rentals/yearly-rental/">Yearly Rental</a></li>
+                    <li><a href="/longterm-rentals/monthly-rental/">Monthly Rental</a></li>
+                </ul>
+            </li>
+
+            <!-- VILLAS FOR SALE (PARENT + DROPDOWN) -->
+            <li class="rprop-has-dropdown">
+                <a href="/villas-for-sale/">
+                    <span>Villas for Sale</span>
+                    <svg class="rprop-nav-arrow" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </a>
+                <ul class="rprop-dropdown">
+                    <li><a href="/villas-for-sale/leasehold/">Leasehold</a></li>
+                    <li><a href="/villas-for-sale/freehold/">Freehold</a></li>
+                </ul>
+            </li>
+
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/about-us/">About Us</a></li>
+            <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+        <div class="rprop-logo-mobile">
+            <a href="/"><img
+                    src="https://property-r.com/wp-content/uploads/2026/10/cropped-rproperty-logo.webp"
+                    alt="R Property Logo" fetchpriority="high" decoding="async"></a>
+        </div>
+    </div>
+
+    <!-- SIDEBAR & OVERLAY -->
+    <div class="rprop-sidebar-overlay" id="rpropOverlay"></div>
+    <div class="rprop-sidebar-menu" id="rpropSidebarMenu">
+        <ul>
+            <!-- LONGTERM RENTAL MOBILE ACCORDION -->
+            <li class="rprop-sidebar-parent">
+                <div class="rprop-sidebar-parent-row">
+                    <a href="/longterm-rentals/" class="rprop-sidebar-parent-link">Longterm Rental</a>
+                    <button type="button" class="rprop-sidebar-toggle" aria-label="Buka Submenu Longterm Rental" aria-expanded="false">
+                        <svg class="rprop-sidebar-arrow" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                </div>
+                <ul class="rprop-sidebar-submenu">
+                    <li><a href="/longterm-rentals/yearly-rental/">Yearly Rental</a></li>
+                    <li><a href="/longterm-rentals/monthly-rental/">Monthly Rental</a></li>
+                </ul>
+            </li>
+
+            <!-- VILLAS FOR SALE MOBILE ACCORDION -->
+            <li class="rprop-sidebar-parent">
+                <div class="rprop-sidebar-parent-row">
+                    <a href="/villas-for-sale/" class="rprop-sidebar-parent-link">Villas for Sale</a>
+                    <button type="button" class="rprop-sidebar-toggle" aria-label="Buka Submenu Villas for Sale" aria-expanded="false">
+                        <svg class="rprop-sidebar-arrow" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                </div>
+                <ul class="rprop-sidebar-submenu">
+                    <li><a href="/villas-for-sale/leasehold/">Leasehold</a></li>
+                    <li><a href="/villas-for-sale/freehold/">Freehold</a></li>
+                </ul>
+            </li>
+
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/about-us/">About Us</a></li>
+            <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+        <a href="https://wa.me/6281212121482" target="_blank" rel="noopener" class="rprop-sidebar-wa">Contact Now</a>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+            const wrapper = document.getElementById('rprop-master-wrapper');
+            if (!wrapper) return;
+
+            const hamburger = document.getElementById('rpropHamburger');
+            const sidebarMenu = document.getElementById('rpropSidebarMenu');
+            const overlay = document.getElementById('rpropOverlay');
+            const topBar = wrapper.querySelector('.rprop-top-bar');
+            const sidebarLinks = sidebarMenu ? sidebarMenu.querySelectorAll('a') : [];
+            const navMenuLinks = wrapper.querySelectorAll('.rprop-nav-menu li a');
+
+            // --- LOGIC POSISI SIDEBAR ---
+            function setSidebarPosition() {
+                if (!topBar || !sidebarMenu || !overlay) return;
+                const sidebarTop = topBar.offsetTop + topBar.offsetHeight;
+                const heightVal = 'calc(100vh - ' + sidebarTop + 'px)';
+                sidebarMenu.style.top = sidebarTop + 'px';
+                sidebarMenu.style.height = heightVal;
+                overlay.style.top = sidebarTop + 'px';
+                overlay.style.height = heightVal;
+            }
+
+            // --- LOGIC SCROLL EFFECT + FIXED HEADER ---
+            let isScrolled = false;
+            window.addEventListener('scroll', function () {
+                const shouldScroll = window.scrollY > 50;
+                if (shouldScroll === isScrolled || !topBar) return;
+
+                isScrolled = shouldScroll;
+                topBar.classList.toggle('rprop-scrolled', isScrolled);
+                if (isScrolled) {
+                    setSidebarPosition();
+                } else {
+                    setTimeout(setSidebarPosition, 350);
+                }
+            }, { passive: true });
+
+            // --- LOGIC BUKA/TUTUP MENU ---
+            function toggleMenu(open) {
+                if (!sidebarMenu || !overlay || !hamburger) return;
+                sidebarMenu.classList.toggle('open', open);
+                overlay.classList.toggle('show', open);
+                hamburger.classList.toggle('active', open);
+                hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+                document.body.style.overflow = open ? 'hidden' : '';
+
+                // Reset semua dropdown submenu saat sidebar ditutup
+                if (!open) {
+                    const expandedParents = sidebarMenu.querySelectorAll('.rprop-sidebar-parent.is-expanded');
+                    expandedParents.forEach(function (li) {
+                        li.classList.remove('is-expanded');
+                    });
+                }
+            }
+
+            if (hamburger && sidebarMenu) {
+                hamburger.addEventListener('click', function () {
+                    toggleMenu(!sidebarMenu.classList.contains('open'));
+                });
+            }
+            if (overlay) {
+                overlay.addEventListener('click', function () { toggleMenu(false); });
+            }
+            sidebarLinks.forEach(function (link) {
+                link.addEventListener('click', function () { toggleMenu(false); });
+            });
+
+            // --- LOGIC ACCORDION SUBMENU DI SIDEBAR MOBILE ---
+            const accordionBtns = sidebarMenu ? sidebarMenu.querySelectorAll('.rprop-sidebar-toggle') : [];
+            accordionBtns.forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const parentLi = btn.closest('.rprop-sidebar-parent');
+                    if (!parentLi) return;
+                    const isOpen = parentLi.classList.contains('is-expanded');
+                    
+                    // Tutup accordion lain agar rapi
+                    accordionBtns.forEach(function (otherBtn) {
+                        const otherLi = otherBtn.closest('.rprop-sidebar-parent');
+                        if (otherLi && otherLi !== parentLi) {
+                            otherLi.classList.remove('is-expanded');
+                            otherBtn.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+
+                    parentLi.classList.toggle('is-expanded', !isOpen);
+                    btn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+                });
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && sidebarMenu && sidebarMenu.classList.contains('open')) {
+                    toggleMenu(false);
+                }
+            });
+
+            window.addEventListener('load', setSidebarPosition);
+            window.addEventListener('resize', function () {
+                setSidebarPosition();
+                if (window.innerWidth > 1200 && sidebarMenu && sidebarMenu.classList.contains('open')) {
+                    toggleMenu(false);
+                }
+            });
+            setSidebarPosition();
+
+            // --- LOGIC ANCHOR SEARCH ICON KE SEARCH BAR ---
+            function scrollToSearchBar() {
+                const searchWrap = document.querySelector('.rprop-search-wrapper');
+                if (!searchWrap) return false;
+                const y = searchWrap.getBoundingClientRect().top + window.scrollY - 95;
+                window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                const input = searchWrap.querySelector('.rprop-keyword-input');
+                if (input) {
+                    setTimeout(function () { input.focus({ preventScroll: true }); }, 350);
+                }
+                return true;
+            }
+
+            const headerSearchBtn = wrapper.querySelector('.rprop-header-search-btn');
+            if (headerSearchBtn) {
+                headerSearchBtn.addEventListener('click', function (e) {
+                    if (scrollToSearchBar()) {
+                        e.preventDefault();
+                    }
+                });
+            }
+
+            if (window.location.hash === '#rprop-search') {
+                setTimeout(scrollToSearchBar, 250);
+            }
+
+            // --- LOGIC EFEK KLIK MENU DESKTOP ---
+            navMenuLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    navMenuLinks.forEach(function (l) { l.classList.remove('menu-clicked'); });
+                    this.classList.add('menu-clicked');
+                    setTimeout(function () {
+                        link.classList.remove('menu-clicked');
+                    }, 300);
+                });
+            });
+        })();
+    </script>
+</div>

@@ -1,0 +1,364 @@
+<style>
+    /* RESET & SCOPED CONTAINER */
+    .rprop-stats-wrapper {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px 20px;
+        box-sizing: border-box;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #ffffff;
+    }
+
+    /* GRID UTAMA (DESKTOP: 4 KOLOM) */
+    .rprop-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        align-items: center;
+        gap: 0;
+        width: 100%;
+    }
+
+    /* STAT ITEM CARD */
+    .rprop-stat-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 28px;
+        box-sizing: border-box;
+        border-right: 1px solid #E5E9EC;
+    }
+
+    .rprop-stat-item:last-child {
+        border-right: none;
+    }
+
+    /* TEXT CONTENT */
+    .rprop-stat-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        color: #1E293B;
+    }
+
+    /* ANGKA COUNTER */
+    .rprop-stat-number {
+        font-size: 38px;
+        font-weight: 800;
+        color: #1E293B;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+        font-feature-settings: "tnum";
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .rprop-stat-number .rprop-plus {
+        color: #1E293B;
+        font-weight: 700;
+    }
+
+    /* LABEL KETERANGAN */
+    .rprop-stat-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #1E293B;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        line-height: 1.35;
+    }
+
+    /* ICON DI SEBELAH KANAN */
+    .rprop-stat-icon {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #008B94;
+        opacity: 1;
+        margin-left: 8px;
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .rprop-stat-item:hover .rprop-stat-icon {
+        transform: scale(1.08);
+        color: #006F76;
+    }
+
+    .rprop-stat-icon svg {
+        width: 100%;
+        height: 100%;
+        stroke-width: 1.5;
+    }
+
+    /* =========================================
+       RESPONSIVE BREAKPOINTS
+       ========================================= */
+
+    /* TABLET (768px - 1024px): TETAP 4 KOLOM DALAM 1 BARIS */
+    @media (min-width: 768px) and (max-width: 1024px) {
+        .rprop-stats-wrapper {
+            padding: 18px 10px;
+        }
+
+        .rprop-stats-grid {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+
+        .rprop-stat-item {
+            padding: 10px 14px;
+            border-right: 1px solid #E5E9EC;
+        }
+
+        .rprop-stat-item:last-child {
+            border-right: none;
+        }
+
+        .rprop-stat-number {
+            font-size: 26px;
+            margin-bottom: 4px;
+        }
+
+        .rprop-stat-label {
+            font-size: 9.5px;
+            letter-spacing: 0.03em;
+        }
+
+        .rprop-stat-icon {
+            width: 36px;
+            height: 36px;
+            margin-left: 6px;
+        }
+    }
+
+    /* MOBILE (Layar <= 767px): 2 KOLOM x 2 BARIS DENGAN DIVIDER RAPI & LURUS */
+    @media (max-width: 767px) {
+        .rprop-stats-wrapper {
+            padding: 16px 12px;
+        }
+
+        .rprop-stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            align-items: stretch; /* Memastikan kedua kolom sama tinggi agar garis divider lurus sempurna */
+            gap: 0;
+        }
+
+        .rprop-stat-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+            border-right: 1px solid #E5E9EC;
+            border-bottom: 1px solid #E5E9EC;
+        }
+
+        /* Padding seimbang kolom kiri (Item 1 & 3) */
+        .rprop-stat-item:nth-child(1),
+        .rprop-stat-item:nth-child(3) {
+            padding: 16px 14px 16px 4px;
+        }
+
+        /* Kolom kanan (Item 2 & 4): tanpa border-right, padding seimbang */
+        .rprop-stat-item:nth-child(2),
+        .rprop-stat-item:nth-child(4) {
+            border-right: none;
+            padding: 16px 4px 16px 14px;
+        }
+
+        /* Baris bawah (Item 3 & 4): tanpa border-bottom */
+        .rprop-stat-item:nth-child(3),
+        .rprop-stat-item:nth-child(4) {
+            border-bottom: none;
+        }
+
+        .rprop-stat-number {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .rprop-stat-label {
+            font-size: 9.5px;
+            letter-spacing: 0.03em;
+            line-height: 1.35;
+        }
+
+        .rprop-stat-icon {
+            display: flex !important;
+            width: 32px;
+            height: 32px;
+            margin-left: 6px;
+        }
+    }
+
+    /* MOBILE KECIL (<= 360px): Penyesuaian teks agar tetap rapi */
+    @media (max-width: 360px) {
+        .rprop-stat-item {
+            padding: 12px 8px;
+        }
+
+        .rprop-stat-number {
+            font-size: 20px;
+        }
+
+        .rprop-stat-label {
+            font-size: 8.5px;
+        }
+
+        .rprop-stat-icon {
+            width: 26px;
+            height: 26px;
+        }
+    }
+</style>
+
+<!-- STRUKTUR HTML COUNTER STAT -->
+<div class="rprop-stats-wrapper" id="rpropStatsBar">
+    <div class="rprop-stats-grid">
+        
+        <!-- 1. 12+ Year Experience in Industry -->
+        <div class="rprop-stat-item">
+            <div class="rprop-stat-content">
+                <div class="rprop-stat-number">
+                    <span class="rprop-count" data-target="12" data-decimals="0">0</span><span class="rprop-plus">+</span>
+                </div>
+                <div class="rprop-stat-label">Year Experience in Industry</div>
+            </div>
+            <div class="rprop-stat-icon">
+                <!-- Icon Calendar / Timeline Experience -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                    <circle cx="8" cy="15" r="1" fill="currentColor"></circle>
+                    <circle cx="12" cy="15" r="1" fill="currentColor"></circle>
+                    <circle cx="16" cy="15" r="1" fill="currentColor"></circle>
+                </svg>
+            </div>
+        </div>
+
+        <!-- 2. 1.1K+ Listing Property -->
+        <div class="rprop-stat-item">
+            <div class="rprop-stat-content">
+                <div class="rprop-stat-number">
+                    <span class="rprop-count" data-target="1.1" data-decimals="1" data-suffix="K">0</span><span class="rprop-plus">+</span>
+                </div>
+                <div class="rprop-stat-label">Listing Property</div>
+            </div>
+            <div class="rprop-stat-icon">
+                <!-- Icon Building / Listing -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18"></path>
+                    <path d="M5 21V7l7-4 7 4v14"></path>
+                    <path d="M9 10h1"></path>
+                    <path d="M9 14h1"></path>
+                    <path d="M14 10h1"></path>
+                    <path d="M14 14h1"></path>
+                    <path d="M11 21v-4h2v4"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- 3. 100+ Property Sold (ICON DIPERBAIKI: Elegant Villa with Deal Checkmark) -->
+        <div class="rprop-stat-item">
+            <div class="rprop-stat-content">
+                <div class="rprop-stat-number">
+                    <span class="rprop-count" data-target="100" data-decimals="0">0</span><span class="rprop-plus">+</span>
+                </div>
+                <div class="rprop-stat-label">Property Sold</div>
+            </div>
+            <div class="rprop-stat-icon">
+                <!-- Icon Clean House with Sold Checkmark -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9.5L12 3l9 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20V9.5z"></path>
+                    <polyline points="8.5 13 11 15.5 15.5 10.5"></polyline>
+                </svg>
+            </div>
+        </div>
+
+        <!-- 4. 4.6K+ Followers on Instagram -->
+        <div class="rprop-stat-item">
+            <div class="rprop-stat-content">
+                <div class="rprop-stat-number">
+                    <span class="rprop-count" data-target="4.6" data-decimals="1" data-suffix="K">0</span><span class="rprop-plus">+</span>
+                </div>
+                <div class="rprop-stat-label">Followers on Instagram</div>
+            </div>
+            <div class="rprop-stat-icon">
+                <!-- Icon Instagram -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- JAVASCRIPT ANIMASI COUNT-UP -->
+<script>
+    (function () {
+        const statsSection = document.getElementById('rpropStatsBar');
+        if (!statsSection) return;
+
+        const counters = statsSection.querySelectorAll('.rprop-count');
+        let animated = false;
+
+        function animateCount(el) {
+            const target = parseFloat(el.getAttribute('data-target'));
+            const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+            const suffix = el.getAttribute('data-suffix') || '';
+            const duration = 2000; // 2 detik durasi count-up
+            const frameRate = 1000 / 60; // 60fps
+            const totalFrames = Math.round(duration / frameRate);
+            let frame = 0;
+
+            function easeOutCubic(t) {
+                return (--t) * t * t + 1;
+            }
+
+            const timer = setInterval(() => {
+                frame++;
+                const progress = easeOutCubic(frame / totalFrames);
+                const currentVal = target * progress;
+
+                if (frame >= totalFrames) {
+                    el.textContent = target.toFixed(decimals) + suffix;
+                    clearInterval(timer);
+                } else {
+                    el.textContent = currentVal.toFixed(decimals) + suffix;
+                }
+            }, frameRate);
+        }
+
+        function triggerAnimation() {
+            if (animated) return;
+            animated = true;
+            counters.forEach(counter => animateCount(counter));
+        }
+
+        // Jalankan animasi saat section muncul di viewport
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        triggerAnimation();
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            observer.observe(statsSection);
+        } else {
+            triggerAnimation();
+        }
+    })();
+</script>

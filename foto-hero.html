@@ -1,0 +1,629 @@
+<style>
+    /* CSS UTAMA HERO SLIDER */
+    .rprop-hero-container {
+        position: relative;
+        width: 100%;
+        min-height: 620px;
+        height: 85vh;
+        max-height: 750px;
+        overflow: hidden;
+        background: #000;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+    /* Slide Foto */
+    .rprop-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transform: scale(1.05);
+        transition: opacity 1s ease-in-out, transform 5s ease-out;
+        z-index: 1;
+    }
+
+    .rprop-slide.active {
+        opacity: 1;
+        transform: scale(1);
+        z-index: 2;
+    }
+
+    /* Overlay Gradasi untuk Menjamin Keterbacaan Teks */
+    .rprop-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.25) 100%);
+        z-index: 3;
+    }
+
+    /* Container Konten Hero (Teks, Typing, Deskripsi, Tombol) */
+    .rprop-hero-content {
+        position: relative;
+        z-index: 5;
+        width: 100%;
+        padding: 0 80px 0 60px;
+        box-sizing: border-box;
+    }
+
+    .rprop-hero-inner {
+        max-width: 680px;
+    }
+
+    /* Judul Utama: FIND YOUR DREAM */
+    .rprop-hero-title {
+        color: #ffffff;
+        font-size: 52px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        margin: 0 0 10px 0;
+        text-shadow: 0 3px 14px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Dynamic Typing Container */
+    .rprop-typing-wrapper {
+        min-height: 58px;
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .rprop-typing-text {
+        color: #00A7B5;
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+        display: inline-block;
+    }
+
+    /* Kursor Typing Berkedip */
+    .rprop-typing-cursor {
+        display: inline-block;
+        width: 3.5px;
+        height: 0.95em;
+        vertical-align: middle;
+        background-color: #00A7B5;
+        margin-left: 6px;
+        border-radius: 2px;
+        animation: rpropCursorBlink 0.8s infinite;
+    }
+
+    @keyframes rpropCursorBlink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+
+    /* Paragraf Deskripsi */
+    .rprop-hero-desc {
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.65;
+        margin: 0 0 32px 0;
+        max-width: 580px;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Wrapper CTA Buttons */
+    .rprop-cta-group {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    /* Button Primary: BEST LISTING */
+    .rprop-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 34px;
+        background: #008B94;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 6px 20px rgba(0, 139, 148, 0.4);
+        border: 2px solid #008B94;
+    }
+
+    .rprop-btn-primary:hover {
+        background: #007077;
+        border-color: #007077;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 139, 148, 0.55);
+        color: #ffffff;
+    }
+
+    /* Button Secondary: CONTACT US */
+    .rprop-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 34px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        border-radius: 50px;
+        text-decoration: none;
+        border: 2px solid rgba(255, 255, 255, 0.75);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .rprop-btn-secondary:hover {
+        background: #ffffff;
+        color: #008B94;
+        border-color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Container Dots di Samping Kanan */
+    .rprop-dots-wrapper {
+        position: absolute;
+        right: 60px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        z-index: 10;
+    }
+
+    /* Bentuk Dot */
+    .rprop-dot {
+        position: relative;
+        width: 26px;
+        height: 26px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        backdrop-filter: blur(4px);
+        transition: transform 0.3s ease;
+    }
+
+    .rprop-dot:hover {
+        transform: scale(1.18);
+    }
+
+    /* SVG Progress Ring */
+    .rprop-dot svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+    }
+
+    .rprop-dot circle {
+        fill: none;
+        stroke-width: 1.5;
+    }
+
+    /* Track: Putih transparan */
+    .rprop-dot .track {
+        stroke: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Progress: Putih solid */
+    .rprop-dot .progress {
+        stroke: #ffffff;
+        stroke-dasharray: 62.83;
+        /* 2 * PI * 10 (radius) */
+        stroke-dashoffset: 62.83;
+        stroke-linecap: round;
+    }
+
+    /* Titik Tengah Dot */
+    .rprop-dot-inner {
+        width: 5px;
+        height: 5px;
+        background: #fff;
+        border-radius: 50%;
+        z-index: 2;
+        transition: all 0.3s ease;
+    }
+
+    /* Efek Aktif: Titik membesar & bersinar */
+    .rprop-dot.active .rprop-dot-inner {
+        background: #fff;
+        transform: scale(1.6);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+    }
+
+    /* =========================================
+       RESPONSIVE BREAKPOINTS
+       ========================================= */
+
+    /* TABLET (Layar <= 1024px) */
+    @media (max-width: 1024px) {
+        .rprop-hero-container {
+            min-height: 540px;
+            height: 70vh;
+        }
+
+        .rprop-hero-content {
+            padding: 0 60px 0 18px;
+        }
+
+        .rprop-hero-title {
+            font-size: 42px;
+        }
+
+        .rprop-typing-text {
+            font-size: 36px;
+        }
+
+        .rprop-typing-wrapper {
+            min-height: 48px;
+            margin-bottom: 16px;
+        }
+
+        .rprop-hero-desc {
+            font-size: 15px;
+            margin-bottom: 26px;
+        }
+
+        .rprop-dots-wrapper {
+            right: 18px;
+            gap: 10px;
+        }
+
+        .rprop-dot {
+            width: 22px;
+            height: 22px;
+        }
+    }
+
+    /* MOBILE (Layar <= 767px) */
+    @media (max-width: 767px) {
+        .rprop-hero-container {
+            min-height: 520px;
+            height: auto;
+            padding: 70px 0 60px 0;
+            box-sizing: border-box;
+        }
+
+        .rprop-overlay {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.78) 100%);
+        }
+
+        .rprop-hero-content {
+            padding: 0 44px 0 12px;
+        }
+
+        .rprop-hero-title {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .rprop-typing-text {
+            font-size: 18px;
+            white-space: nowrap;
+        }
+
+        .rprop-typing-wrapper {
+            min-height: 30px;
+            margin-bottom: 14px;
+            white-space: nowrap;
+        }
+
+        .rprop-hero-desc {
+            font-size: 14px;
+            line-height: 1.55;
+            margin-bottom: 24px;
+        }
+
+        .rprop-cta-group {
+            gap: 10px;
+        }
+
+        .rprop-btn-primary,
+        .rprop-btn-secondary {
+            padding: 10px 16px;
+            font-size: 11.5px;
+            letter-spacing: 0.03em;
+        }
+
+        .rprop-dots-wrapper {
+            right: 12px;
+            gap: 8px;
+        }
+
+        .rprop-dot {
+            width: 20px;
+            height: 20px;
+        }
+
+        .rprop-dot-inner {
+            width: 4px;
+            height: 4px;
+        }
+    }
+</style>
+
+<!-- STRUKTUR HTML HERO SLIDER -->
+<div class="rprop-hero-container" id="rpropHeroHome">
+    <!-- 5 Foto Slide -->
+    <div class="rprop-slide active"
+        style="background-image: url('https://property-r.com/wp-content/uploads/2026/01/Overall-4.jpg');">
+    </div>
+    <div class="rprop-slide"
+        style="background-image: url('https://property-r.com/wp-content/uploads/2026/01/DSC_5923-scaled.jpg');">
+    </div>
+    <div class="rprop-slide"
+        style="background-image: url('https://property-r.com/wp-content/uploads/2025/10/646384900.jpg');">
+    </div>
+    <div class="rprop-slide"
+        style="background-image: url('https://property-r.com/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-06-at-14.57.50.jpeg');">
+    </div>
+    <div class="rprop-slide"
+        style="background-image: url('https://property-r.com/wp-content/uploads/2026/11/white-olive.webp');">
+    </div>
+
+    <!-- Gradient Overlay -->
+    <div class="rprop-overlay"></div>
+
+    <!-- Konten Utama Hero (Kiri) -->
+    <div class="rprop-hero-content">
+        <div class="rprop-hero-inner">
+            <!-- Title -->
+            <h1 class="rprop-hero-title">FIND YOUR DREAM</h1>
+
+            <!-- Typing Subtitle Animation -->
+            <div class="rprop-typing-wrapper">
+                <span class="rprop-typing-text" id="rpropTypingText">Luxury Villa</span><span class="rprop-typing-cursor"></span>
+            </div>
+
+            <!-- Description -->
+            <p class="rprop-hero-desc">
+                R Property is expert agent for buying and selling properties. Trust us for seamless real estate transactions in Bali. Your dream property awaits!
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="rprop-cta-group">
+                <a href="/properties/" class="rprop-btn-primary">BEST LISTING</a>
+                <a href="/contact-us/" class="rprop-btn-secondary">CONTACT US</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5 Dots dengan Animasi Loading Putih (Kanan) -->
+    <div class="rprop-dots-wrapper">
+        <div class="rprop-dot active" data-index="0">
+            <svg viewBox="0 0 24 24">
+                <circle class="track" cx="12" cy="12" r="10"></circle>
+                <circle class="progress" cx="12" cy="12" r="10"></circle>
+            </svg>
+            <div class="rprop-dot-inner"></div>
+        </div>
+        <div class="rprop-dot" data-index="1">
+            <svg viewBox="0 0 24 24">
+                <circle class="track" cx="12" cy="12" r="10"></circle>
+                <circle class="progress" cx="12" cy="12" r="10"></circle>
+            </svg>
+            <div class="rprop-dot-inner"></div>
+        </div>
+        <div class="rprop-dot" data-index="2">
+            <svg viewBox="0 0 24 24">
+                <circle class="track" cx="12" cy="12" r="10"></circle>
+                <circle class="progress" cx="12" cy="12" r="10"></circle>
+            </svg>
+            <div class="rprop-dot-inner"></div>
+        </div>
+        <div class="rprop-dot" data-index="3">
+            <svg viewBox="0 0 24 24">
+                <circle class="track" cx="12" cy="12" r="10"></circle>
+                <circle class="progress" cx="12" cy="12" r="10"></circle>
+            </svg>
+            <div class="rprop-dot-inner"></div>
+        </div>
+        <div class="rprop-dot" data-index="4">
+            <svg viewBox="0 0 24 24">
+                <circle class="track" cx="12" cy="12" r="10"></circle>
+                <circle class="progress" cx="12" cy="12" r="10"></circle>
+            </svg>
+            <div class="rprop-dot-inner"></div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT ANIMASI SLIDER & TYPING EFFECT -->
+<script>
+    (function () {
+        const slides = document.querySelectorAll('#rpropHeroHome .rprop-slide');
+        const dots = document.querySelectorAll('#rpropHeroHome .rprop-dot');
+        const typingElement = document.getElementById('rpropTypingText');
+        const total = slides.length;
+        const duration = 4000; // 4 detik per slide (sinkron dengan durasi typing & progress dot)
+        const circumference = 62.83; // 2 * PI * 10 (sesuai radius SVG)
+
+        // 5 Teks typing sesuai urutan 5 slide foto
+        const phrases = [
+            "Luxury Villa",
+            "Strategic Home",
+            "Best Apartment",
+            "Trusted Property Rental",
+            "Prime Investment Land"
+        ];
+
+        let current = 0;
+        let animFrame = null;
+        let startTime = null;
+        let typingTimer = null;
+
+        // Fungsi Animasi Mengetik (Typing Animation 1 per 1)
+        function typeText(text, callback) {
+            if (typingTimer) {
+                clearTimeout(typingTimer);
+                typingTimer = null;
+            }
+            typingElement.textContent = "";
+            let charIndex = 0;
+            const typeSpeed = 50; // Kecepatan ketik (ms per karakter)
+
+            function step() {
+                if (charIndex < text.length) {
+                    typingElement.textContent += text.charAt(charIndex);
+                    charIndex++;
+                    typingTimer = setTimeout(step, typeSpeed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            step();
+        }
+
+        // Reset progress ring dot tertentu ke 0%
+        function resetDot(index) {
+            if (dots[index]) {
+                dots[index].querySelector('.progress').style.strokeDashoffset = circumference;
+            }
+        }
+
+        // Pindah ke slide tertentu
+        function goToSlide(index) {
+            // STOP animasi frame lama
+            if (animFrame) {
+                cancelAnimationFrame(animFrame);
+                animFrame = null;
+            }
+
+            // Matikan slide & dot lama
+            slides[current].classList.remove('active');
+            dots[current].classList.remove('active');
+            resetDot(current); // Reset ring dot lama
+
+            // Aktifkan slide & dot baru
+            current = index;
+            slides[current].classList.add('active');
+            dots[current].classList.add('active');
+
+            // Jalankan animasi typing untuk frasa slide aktif
+            const phrase = phrases[current] || phrases[0];
+            typeText(phrase);
+
+            // Mulai timer baru
+            startTime = performance.now();
+            animFrame = requestAnimationFrame(animate);
+        }
+
+        function nextSlide() {
+            goToSlide((current + 1) % total);
+        }
+
+        function animate(timestamp) {
+            if (!startTime) startTime = timestamp;
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+
+            // Update SVG Ring dot yang aktif
+            const offset = circumference - (progress * circumference);
+            dots[current].querySelector('.progress').style.strokeDashoffset = offset;
+
+            if (progress < 1) {
+                animFrame = requestAnimationFrame(animate);
+            } else {
+                // Durasi selesai → lanjut ke slide berikutnya
+                nextSlide();
+            }
+        }
+
+        function start() {
+            startTime = performance.now();
+            if (animFrame) cancelAnimationFrame(animFrame);
+            animFrame = requestAnimationFrame(animate);
+        }
+
+        // Klik dot untuk pindah manual
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                if (i !== current) {
+                    goToSlide(i);
+                }
+            });
+        });
+
+        // Pause rotasi slide saat hover, tab tidak aktif, atau hero di luar layar
+        const hero = document.getElementById('rpropHeroHome');
+        let isHovered = false;
+        let isInView = true;
+        let pausedElapsed = 0;
+
+        function pauseSlider() {
+            if (animFrame) {
+                cancelAnimationFrame(animFrame);
+                animFrame = null;
+                if (startTime) {
+                    pausedElapsed = performance.now() - startTime;
+                }
+            }
+        }
+
+        function resumeSlider() {
+            if (isHovered || !isInView || document.hidden || animFrame) return;
+            if (pausedElapsed > 0 && pausedElapsed < duration) {
+                startTime = performance.now() - pausedElapsed;
+                pausedElapsed = 0;
+                animFrame = requestAnimationFrame(animate);
+            } else {
+                pausedElapsed = 0;
+                start();
+            }
+        }
+
+        hero.addEventListener('mouseenter', () => {
+            isHovered = true;
+            pauseSlider();
+        });
+
+        hero.addEventListener('mouseleave', () => {
+            isHovered = false;
+            resumeSlider();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) pauseSlider();
+            else resumeSlider();
+        });
+
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                isInView = entries[0].isIntersecting;
+                if (!isInView) pauseSlider();
+                else resumeSlider();
+            }, { threshold: 0.05 });
+            io.observe(hero);
+        }
+
+        // Jalankan typing pertama & rotasi slide
+        typeText(phrases[0]);
+        start();
+    })();
+</script>

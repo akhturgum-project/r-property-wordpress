@@ -1,0 +1,171 @@
+<!-- ==========================================================
+     R PROPERTY - ABOUT / STORY PHOTO COLLAGE (ELEMENTOR HTML WIDGET)
+     Cara Pakai: Copy seluruh kode ini ke widget "HTML" di Elementor.
+     ========================================================== -->
+<div id="rprop-about-collage">
+    <style>
+        #rprop-about-collage {
+            width: 100%;
+            max-width: 580px;
+            margin: 0 auto;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            box-sizing: border-box;
+        }
+
+        #rprop-about-collage * {
+            box-sizing: border-box;
+        }
+
+        /* Kanvas utama kolase dengan rasio proporsional */
+        #rprop-about-collage .rprop-col-stage {
+            position: relative;
+            width: 100%;
+            padding-top: 108%; /* Menjaga tinggi & komposisi overlap selalu presisi */
+        }
+
+        /* Gaya dasar setiap kartu foto */
+        #rprop-about-collage .rprop-col-card {
+            position: absolute;
+            overflow: hidden;
+            border-radius: 18px;
+            border: 6px solid #FFFFFF;
+            background-color: #E2E8F0;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+        }
+
+        #rprop-about-collage .rprop-col-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #rprop-about-collage .rprop-col-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 1. Foto Tengah Besar (Jangkar utama di belakang) */
+        #rprop-about-collage .rprop-col-main {
+            top: 10%;
+            left: 14%;
+            width: 66%;
+            height: 64%;
+            z-index: 1;
+            border: none;
+        }
+
+        /* 2. Foto Kiri Atas (Overlap ke Foto Utama) */
+        #rprop-about-collage .rprop-col-top {
+            top: 0;
+            left: 0;
+            width: 52%;
+            height: 28%;
+            z-index: 3;
+        }
+
+        /* 3. Foto Kiri Bawah (Overlap ke Foto Utama) */
+        #rprop-about-collage .rprop-col-bottom {
+            bottom: 4%;
+            left: 0;
+            width: 52%;
+            height: 30%;
+            z-index: 3;
+        }
+
+        /* 4. Kartu Badge Mengambang di Sisi Kanan Tengah */
+        #rprop-about-collage .rprop-col-badge {
+            position: absolute;
+            top: 26%;
+            right: 0;
+            width: 38%;
+            padding: 22px 20px;
+            border-radius: 16px;
+            background: #008B94;
+            color: #FFFFFF;
+            z-index: 4;
+            box-shadow: 0 14px 32px rgba(0, 139, 148, 0.28);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        #rprop-about-collage .rprop-col-badge-icon {
+            width: 38px;
+            height: 38px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        #rprop-about-collage .rprop-col-badge-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: currentColor;
+            fill: none;
+            display: block;
+        }
+
+        #rprop-about-collage .rprop-col-badge-text {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #FFFFFF;
+            letter-spacing: -0.01em;
+        }
+
+        /* Penyesuaian layar Tablet & Mobile */
+        @media (max-width: 767px) {
+            #rprop-about-collage .rprop-col-card {
+                border-width: 4px;
+                border-radius: 14px;
+            }
+            #rprop-about-collage .rprop-col-badge {
+                width: 42%;
+                padding: 14px 14px;
+                border-radius: 12px;
+                gap: 8px;
+            }
+            #rprop-about-collage .rprop-col-badge-icon {
+                width: 28px;
+                height: 28px;
+            }
+            #rprop-about-collage .rprop-col-badge-text {
+                font-size: 13px;
+            }
+        }
+    </style>
+
+    <div class="rprop-col-stage">
+        <!-- Foto Utama Tengah -->
+        <div class="rprop-col-card rprop-col-main">
+            <img src="https://property-r.com/wp-content/uploads/2025/12/DSC_2038-min-scaled.jpg"
+                 alt="R Property Bali Villa" loading="lazy">
+        </div>
+
+        <!-- Foto Kiri Atas -->
+        <div class="rprop-col-card rprop-col-top">
+            <img src="https://property-r.com/wp-content/uploads/2026/03/DSC_5014.jpg"
+                 alt="R Property Bali Showcase" loading="lazy">
+        </div>
+
+        <!-- Foto Kiri Bawah -->
+        <div class="rprop-col-card rprop-col-bottom">
+            <img src="https://property-r.com/wp-content/uploads/2025/11/SEMINYAK-2-BEDROOM-VILLAFOR-LEASEHOLDPERFECT-FOR-INVESTMENT-PRICE-Rp.1.400.000.000-for-10-yearRp-2.jpg"
+                 alt="Seminyak Villa R Property" loading="lazy">
+        </div>
+
+        <!-- Kartu Badge Mengambang (Warna Brand #008B94) -->
+        <div class="rprop-col-badge">
+            <span class="rprop-col-badge-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5L12 3l9 7.5"/>
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+                    <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/>
+                </svg>
+            </span>
+            <p class="rprop-col-badge-text">Your Dream Bali Villa</p>
+        </div>
+    </div>
+</div>
