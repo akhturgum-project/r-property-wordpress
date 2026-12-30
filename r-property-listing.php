@@ -255,6 +255,34 @@ jQuery(document).ready(function($) {
         e.preventDefault();
         $(this).closest('.rprop-custom-row').remove();
     });
+
+    // Media Library Picker untuk Video Tour Properti
+    var rpropVideoFrame;
+    $('#rprop_video_pick_btn').on('click', function(e) {
+        e.preventDefault();
+        if (rpropVideoFrame) {
+            rpropVideoFrame.open();
+            return;
+        }
+        rpropVideoFrame = wp.media({
+            title: 'Pilih Video Properti',
+            button: { text: 'Gunakan Video Ini' },
+            library: { type: 'video' },
+            multiple: false
+        });
+        rpropVideoFrame.on('select', function() {
+            var att = rpropVideoFrame.state().get('selection').first().toJSON();
+            if (att && att.url) {
+                $('#rprop_video_url').val(att.url);
+            }
+        });
+        rpropVideoFrame.open();
+    });
+
+    $('#rprop_video_clear_btn').on('click', function(e) {
+        e.preventDefault();
+        $('#rprop_video_url').val('');
+    });
 });
 JS;
         wp_add_inline_script('rprop-admin-gallery', $js);
@@ -272,6 +300,7 @@ JS;
         add_meta_box('rprop_legal', 'Legalitas, Trust & Reference Code', array($this, 'render_legal_box'), 'property', 'side', 'default');
         add_meta_box('rprop_contact', 'Kontak & Call-to-Action (CTA)', array($this, 'render_contact_box'), 'property', 'side', 'high');
         add_meta_box('rprop_gallery', '📸 Galeri Foto Properti', array($this, 'render_gallery_box'), 'property', 'normal', 'high');
+        add_meta_box('rprop_video', '🎬 Video Tour Properti', array($this, 'render_video_box'), 'property', 'normal', 'high');
         add_meta_box('rprop_internal_note', 'Note', array($this, 'render_admin_note_box'), 'property', 'normal', 'high');
     }
 
@@ -454,6 +483,17 @@ JS;
         echo '<p style="margin-top:10px;color:#666;font-size:12px;"><strong>Catatan:</strong> Urutan foto di sini menentukan slide pertama di Card Catalog, galeri Single Property, dan lembar Print Property Sheet. Tampilkan di Elementor dengan shortcode <code>[rprop_gallery]</code>.</p>';
     }
 
+    public function render_video_box($post) {
+        $video_url = get_post_meta($post->ID, '_rprop_video_url', true);
+        echo '<p style="margin:0 0 10px;"><label for="rprop_video_url"><strong>Link Video Tour (Opsional):</strong></label></p>';
+        echo '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">';
+        echo '<input type="url" name="rprop_video_url" id="rprop_video_url" value="' . esc_attr($video_url) . '" placeholder="https://youtu.be/... atau link YouTube Shorts, IG Reels, TikTok, atau Media WP (.mp4)" style="flex:1;min-width:260px;">';
+        echo '<button type="button" id="rprop_video_pick_btn" class="button">🎥 Pilih dari Media Library</button>';
+        echo '<button type="button" id="rprop_video_clear_btn" class="button" style="color:#a00;">Hapus</button>';
+        echo '</div>';
+        echo '<p style="margin:8px 0 0;color:#666;font-size:12px;">Mendukung: <strong>YouTube</strong>, <strong>YouTube Shorts</strong>, <strong>Instagram Reels</strong>, <strong>TikTok</strong>, dan <strong>video Media Library WordPress</strong> (<code>.mp4</code>, <code>.webm</code>, <code>.mov</code>). Kosongkan jika properti belum punya video. Tampilkan di Elementor dengan shortcode <code>[rprop_video]</code>.</p>';
+    }
+
     /* =====================================================
        6. SAVE META BOXES (+ Auto Reference Code)
        ===================================================== */
@@ -481,6 +521,14 @@ JS;
         }
         if (isset($_POST['rprop_admin_note'])) {
             update_post_meta($post_id, '_rprop_admin_note', sanitize_textarea_field($_POST['rprop_admin_note']));
+        }
+        if (isset($_POST['rprop_video_url'])) {
+            $vid_url = esc_url_raw(trim($_POST['rprop_video_url']));
+            if ($vid_url !== '') {
+                update_post_meta($post_id, '_rprop_video_url', $vid_url);
+            } else {
+                delete_post_meta($post_id, '_rprop_video_url');
+            }
         }
 
         // Simpan Dynamic Custom Fields (General, Indoor, Outdoor)

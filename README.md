@@ -30,6 +30,7 @@ Install and activate [`r-property-listing.php`](r-property-listing.php) first. I
 | `r-property-summary.php` | `[rprop_summary]` | Sticky single-property summary card, pricing tabs, WhatsApp/Email CTA with property link, share menu, ROI estimation modal, and printable Property Sheet |
 | `r-property-specification.php` | `[rprop_specification]`, `[rprop_specifications]` | Property specification grid |
 | `r-property-location-facilities.php` | `[rprop_location_facilities]`, `[rprop_map_facilities]` | Interactive Leaflet and OpenStreetMap map with features list (no Google Maps API key required) |
+| `r-property-video.php` | `[rprop_video]`, `[rprop_video_tour]` | Framed video tour supporting YouTube, Shorts, Instagram Reels, TikTok, and WP Media Library videos |
 | `r-property-similar.php` | `[rprop_similar]`, `[rprop_similar_listings]` | Similar properties section |
 | `r-property-latest.php` | `[rprop_latest_properties]`, `[rprop_latest]` | Latest listings grid |
 | `r-property-top-locations.php` | `[rprop_top_locations]` | Top locations showcase |
